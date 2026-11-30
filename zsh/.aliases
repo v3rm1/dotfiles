@@ -1,17 +1,9 @@
-# Alias for common commands
-alias cl='clear'
-
 # Eza is better ls
 alias ls="eza -l --icons=always --no-user --no-permissions"
 alias lst="eza -l --tree --icons=always --no-user --no-permissions"
-alias ct="bat"
-alias n="nvim"
 alias top="btop"
-alias fz="fzf --height 40% --layout reverse"
 alias cat="bat"
 command -v dust &>/dev/null && alias du="dust -o si -D"
-# Git shorthands live in ~/.config/zsh-abbr/user-abbreviations (zsh-abbr),
-# so they expand inline and history keeps the full command.
 
 # Filetype aliases to attach editors
 alias -s txt=nvim

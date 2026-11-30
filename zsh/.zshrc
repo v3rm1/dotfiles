@@ -143,12 +143,8 @@ if command -v atuin &>/dev/null; then
 fi
 
 # ---- Plugins via antidote (cloned on first run; same set on every machine) -----
-# fzf-tab, zsh-abbr, forgit, autosuggestions, syntax-highlighting: see
-# ~/.zsh_plugins.txt. Forgit aliases that clash with the git abbreviations
-# get an "f" prefix.
-export ABBR_USER_ABBREVIATIONS_FILE="$HOME/.config/zsh-abbr/user-abbreviations"
-export forgit_add=fga forgit_diff=fgd forgit_checkout_file=fgcf forgit_switch_branch=fgsw
-export forgit_clean=fgclean forgit_blame=fgbl forgit_worktree=fgwt
+# fzf-tab, forgit, autosuggestions, syntax-highlighting: see ~/.zsh_plugins.txt.
+# Forgit keeps its default aliases (ga, gd, glo, ...).
 [[ -d ${ZDOTDIR:-$HOME}/.antidote ]] ||
   git clone --depth=1 https://github.com/mattmc3/antidote.git ${ZDOTDIR:-$HOME}/.antidote
 source ${ZDOTDIR:-$HOME}/.antidote/antidote.zsh
