@@ -181,8 +181,14 @@ if command -v pay-respects &>/dev/null; then
   alias fuck=fk
 fi
 
-# ---- tmux session picker ----
-if command -v tmux &>/dev/null; then
+# ---- session picker on Ctrl-G ----
+# In Rex (and not inside tmux), open Rex's project_session picker from
+# ~/.config/rex/init.lua; otherwise fall back to the tmux sesh popup.
+if [[ -n $REX_BLOCK && -z $TMUX ]] && command -v rex &>/dev/null; then
+  _rex_sesh() { rex do project_session &>/dev/null &! }
+  zle -N _rex_sesh
+  bindkey '^G' _rex_sesh
+elif command -v tmux &>/dev/null; then
   bindkey -s '^G' '~/.config/tmux/tmux-sesh.sh\n'
 fi
 

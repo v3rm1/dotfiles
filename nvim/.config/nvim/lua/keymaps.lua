@@ -10,6 +10,22 @@ vim.keymap.set({ "n", "t" }, "<C-j>", "<cmd>wincmd j<cr>", { desc = "Go to lower
 vim.keymap.set({ "n", "t" }, "<C-k>", "<cmd>wincmd k<cr>", { desc = "Go to upper window" })
 vim.keymap.set({ "n", "t" }, "<C-l>", "<cmd>wincmd l<cr>", { desc = "Go to right window" })
 
+-- Inside Rex (no tmux): C-h/j/k/l move between nvim windows and, at the edge
+-- of the nvim layout, on to the neighbouring Rex pane, like vim-tmux-navigator.
+if vim.env.REX_BLOCK and not vim.env.TMUX and vim.fn.executable("rex") == 1 then
+    vim.g.tmux_navigator_no_mappings = 1
+    local dirs = { h = "left", j = "down", k = "up", l = "right" }
+    for key, dir in pairs(dirs) do
+        vim.keymap.set({ "n", "t" }, "<C-" .. key .. ">", function()
+            local win = vim.api.nvim_get_current_win()
+            vim.cmd.wincmd(key)
+            if vim.api.nvim_get_current_win() == win then
+                vim.system({ "rex", "focus", dir })
+            end
+        end, { desc = "Go to " .. dir .. " window or Rex pane" })
+    end
+end
+
 -- Window resizing
 vim.keymap.set("n", "<C-Up>", "<cmd>resize +2<cr>", { desc = "Increase window height" })
 vim.keymap.set("n", "<C-Down>", "<cmd>resize -2<cr>", { desc = "Decrease window height" })
