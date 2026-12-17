@@ -216,3 +216,4 @@ fi
 # Man pages: render through bat for syntax highlighting
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export MANROFFOPT="-c"
+export PATH="$HOME/.ghcup/bin:$HOME/.cabal/bin:$PATH"

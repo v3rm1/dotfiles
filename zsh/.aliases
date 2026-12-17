@@ -2,7 +2,6 @@
 alias ls="eza -l --icons=always --no-user --no-permissions"
 alias lst="eza -l --tree --icons=always --no-user --no-permissions"
 alias top="btop"
-alias cat="bat"
 command -v dust &>/dev/null && alias du="dust -o si -D"
 
 # Filetype aliases to attach editors
