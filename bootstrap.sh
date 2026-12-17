@@ -85,6 +85,14 @@ clean_old_symlink() {
 for pkg in "${PACKAGES[@]}"; do
   pkg_dir="$REPO_ROOT/$pkg"
   [[ -d "$pkg_dir" ]] || { echo "Package directory missing: $pkg_dir" >&2; exit 1; }
+  # icons/ keeps only the generator for folder/file icons; build them before stowing
+  if [[ "$pkg" == icons && ! -d "$pkg_dir/.local/share/icons/Cyberpunk/scalable/mimetypes" ]]; then
+    if $DRY_RUN; then
+      echo "  would run icons/generate.py"
+    else
+      python3 "$pkg_dir/generate.py" || echo "  icons/generate.py failed (needs a case-sensitive filesystem)" >&2
+    fi
+  fi
 
   echo "== $pkg =="
 

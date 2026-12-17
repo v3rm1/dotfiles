@@ -1,42 +1,15 @@
-// This config is in the KDL format: https://kdl.dev
-// "/-" comments out the following node.
-// Check the wiki for a full description of the configuration:
-// https://yalter.github.io/niri/Configuration:-Introduction
 
-// Input device configuration.
-// Find the full list of options on the wiki:
-// https://yalter.github.io/niri/Configuration:-Input
 input {
     keyboard {
         xkb {
             layout "us"
-            // variant "colemak_dh_ortho"
-            // options "compose:ralt,ctrl:nocaps"
-            // model ""
-            // rules ""
-            // file "~/.config/keymap.xkb"
         }
     }
     touchpad {
-        // tap
-        // dwt
-        // dwtp
-        // drag false
-        // drag-lock
-        // natural-scroll
-        // accel-speed 0.2
-        // accel-profile "flat"
-        // scroll-method "two-finger"
-        // disabled-on-external-mouse
-        // scroll-factor 0.5
     }
 
     mouse {
-        // off
-        // natural-scroll
-        // accel-speed 0.2
         accel-profile "flat"
-        // scroll-method "no-scroll"
     }
     warp-mouse-to-focus
     focus-follows-mouse max-scroll-amount="10%"
@@ -52,29 +25,21 @@ layout {
         proportion 0.66667
         proportion 1.0
     }
-    // preset-window-heights { }
     default-column-width { proportion 0.5; }
-    // If you leave the brackets empty, the windows themselves will decide their initial width.
-    // default-column-width {}
 
     focus-ring {
         width 1
         active-color "#7fc8ff"
         inactive-color "#505050"
-        // active-gradient from="#80c8ff" to="#c7ff7f" angle=45
-        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
     }
     border {
         width 2
         active-color "#ffc87f"
         inactive-color "#505050"
         urgent-color "#9b0000"
-        // active-gradient from="#e5989b" to="#ffb4a2" angle=45 relative-to="workspace-view" in="oklch longer hue"
-        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
     }
     shadow {
         on
-        // draw-behind-window true
         softness 10
         spread 10
         offset x=0 y=0
@@ -82,10 +47,6 @@ layout {
     }
 
     struts {
-        // left -2
-        // right -2
-        // top -2
-        // bottom -2
     }
 }
 
@@ -98,15 +59,6 @@ environment {
     QT_QPA_PLATFORMTHEME "qt6ct"
     QT_QPA_PLATFORMTHEME_QT6 "qt6ct"
 }
-
-// spawn-at-startup "keepassxc" // moved to systemd user unit keepassxc.service, ordered after noctalia.service
-// Noctalia shell runs as systemd user unit noctalia.service (dotfiles noctalia/ package)
-
-// spawn-at-startup "waybar"
-// spawn-at-startup "bash" "-c" "wl-paste --watch cliphist store &"
-
-// To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
-// spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
 
 hotkey-overlay {
     skip-at-startup
@@ -135,11 +87,7 @@ recent-windows {
 }
 
 animations {
-    // Uncomment to turn off all animations.
-    // off
 
-    // Slow down all animations by this factor. Values below 1 speed them up instead.
-    // slowdown 3.0
 }
 
 window-rule {
@@ -148,8 +96,6 @@ window-rule {
     draw-border-with-background false
 }
 
-// Neon glow: faint Tokyo Night cyan halo on the focused window, plain dark shadow on the rest.
-// Matches the cyan/magenta focus gradient; window-rule wins over theme.kdl.
 window-rule {
     shadow {
         on
@@ -161,18 +107,14 @@ window-rule {
     }
 }
 
-// Liquid glass opacity and blur tiers; add apps there, not here.
 include "glass.kdl"
 
-
-// Open web browsers maximized by default.
 window-rule {
     match app-id=r#"(chromium$|brave-browser$)"#
     exclude title="^Picture-in-Picture$"
     open-maximized true
 }
 
-// Open the Firefox picture-in-picture player as floating by default.
 window-rule {
     match app-id=r#"(chromium$|brave-browser$)"# title="^Picture-in-Picture$"
     open-floating true
@@ -186,16 +128,12 @@ window-rule {
     open-floating true
 }
 
-// Block out apps from being captured
 window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
     match app-id=r#"^org\.gnome\.World\.Secrets$"#
     block-out-from "screen-capture"
-    // Use this instead if you want them visible on third-party screenshot tools.
-    // block-out-from "screencast"
 }
 
-// Different border and focus ring for window being cast.
 window-rule {
     match is-window-cast-target=true
 
@@ -218,7 +156,6 @@ window-rule {
     }
 }
 
-// Matplotlib windows
 window-rule {
     match title=r#"Figure \d+"#
     open-floating true
@@ -226,7 +163,6 @@ window-rule {
     default-window-height { proportion 0.5; }
 }
 
-// Noctalia settings window
 window-rule {
     match app-id=r#"^dev\.noctalia\.Noctalia$"#
     open-floating true
@@ -234,7 +170,6 @@ window-rule {
     default-window-height { fixed 1100; }
 }
 
-// Scratchpad notes (replaces the DMS notepad)
 window-rule {
     match app-id=r#"^scratchpad$"#
     open-floating true
@@ -242,8 +177,6 @@ window-rule {
     default-window-height { proportion 0.5; }
 }
 
-// Music on workspace 3: cmus (kitty, app-id "music") with the cava SDL visualiser
-// stacked underneath; music-launch (Mod+M) builds the column.
 window-rule {
     match app-id=r#"^music$"#
     match app-id=r#"^cava$"#
@@ -251,7 +184,6 @@ window-rule {
     default-column-width { proportion 1.0; }
 }
 
-// Portal and nautilus
 window-rule {
     match app-id=r#"^xdg-desktop-portal"#
     match app-id=r#"^org.gnome.Nautilus$"#
@@ -271,22 +203,9 @@ debug {
 }
 
 binds {
-    // Keys consist of modifiers separated by + signs, followed by an XKB key name
-    // in the end. To find an XKB name for a particular key, you may use a program
-    // like wev.
-    //
-    // "Mod" is a special modifier equal to Super when running on a TTY, and to Alt
-    // when running as a winit window.
-    //
-    // Most actions that you can bind here can also be invoked programmatically with
-    // `niri msg action do-something`.
 
-    // Mod-Shift-/, which is usually the same as Mod-?,
-    // shows a list of important hotkeys.
-    // Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+Shift+Slash hotkey-overlay-title="Show Keybinds" { show-hotkey-overlay; }
 
-    // Programs
     Mod+Return hotkey-overlay-title="Terminal" { spawn-sh "kitty"; }
     Mod+Grave hotkey-overlay-title="Quick Terminal" { spawn "kitten" "quick-access-terminal"; }
     Mod+Space hotkey-overlay-title="Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
@@ -300,13 +219,10 @@ binds {
     Mod+E hotkey-overlay-title="File Manager" { spawn-sh "nautilus"; }
     Mod+N hotkey-overlay-title="Obsidian notes" { spawn-sh "xdg-open 'obsidian://open?vault=obsidian-dashboard&file=HOME.canvas'";}
 
-    // Tuxedo key
     Super+Alt+F6 hotkey-overlay-title="Cycle power profiles" { spawn-sh "case $(tlpctl get | grep -oP 'power-saver|balanced|performance') in power-saver) tlpctl balanced;; balanced) tlpctl performance;; *) tlpctl power-saver;; esac"; }
 
-    // Lock
     Mod+Alt+L hotkey-overlay-title="Lock Screen" { spawn "noctalia" "msg" "session" "lock"; }
 
-    // Power menu
     XF86PowerOff { spawn "noctalia" "msg" "panel-toggle" "session"; }
     Mod+Shift+Delete { spawn "noctalia" "msg" "panel-toggle" "session"; }
 
@@ -316,22 +232,14 @@ binds {
     XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
     Mod+XF86AudioMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
-    // Example media keys mapping using playerctl.
-    // This will work with any MPRIS-enabled media player.
     XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
     XF86AudioStop        allow-when-locked=true { spawn-sh "playerctl stop"; }
     XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
     XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
 
-    // Example brightness key mappings for brightnessctl.
-    // You can use regular spawn with multiple arguments too (to avoid going through "sh"),
-    // but you need to manually put each argument in separate "" quotes.
     XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+5%"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "5%-"; }
 
-    // Open/close the Overview: a zoomed-out view of workspaces and windows.
-    // You can also move the mouse into the top-left hot corner,
-    // or do a four-finger swipe up on a touchpad.
     Mod+O repeat=false { toggle-overview; }
 
     Mod+Q repeat=false { close-window; }
@@ -392,8 +300,6 @@ binds {
     Mod+Ctrl+WheelScrollRight { move-column-right; }
     Mod+Ctrl+WheelScrollLeft  { move-column-left; }
 
-    // Usually scrolling up and down with Shift in applications results in
-    // horizontal scrolling; these binds replicate that.
     Mod+Shift+WheelScrollDown      { focus-column-right; }
     Mod+Shift+WheelScrollUp        { focus-column-left; }
     Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
@@ -435,37 +341,16 @@ binds {
     Mod+C { center-column; }
     Mod+Ctrl+C { center-visible-columns; }
 
-    // Finer width adjustments.
-    // This command can also:
-    // * set width in pixels: "1000"
-    // * adjust width in pixels: "-5" or "+5"
-    // * set width as a percentage of screen width: "25%"
-    // * adjust width as a percentage of screen width: "-10%" or "+10%"
-    // Pixel sizes use logical, or scaled, pixels. I.e. on an output with scale 2.0,
-    // set-column-width "100" will make the column occupy 200 physical screen pixels.
     Mod+Minus { set-column-width "-4%"; }
     Mod+Equal { set-column-width "+4%"; }
 
-    // Finer height adjustments when in column with other windows.
     Mod+Shift+Minus { set-window-height "-2%"; }
     Mod+Shift+Equal { set-window-height "+2%"; }
 
-    // Move the focused window between the floating and the tiling layout.
     Mod+W       { toggle-window-floating; }
     Mod+Shift+W { switch-focus-between-floating-and-tiling; }
 
-    // Toggle tabbed column display mode.
-    // Windows in this column will appear as vertical tabs,
-    // rather than stacked on top of each other.
     Mod+T { toggle-column-tabbed-display; }
-
-    // Actions to switch layouts.
-    // Note: if you uncomment these, make sure you do NOT have
-    // a matching layout switch hotkey configured in xkb options above.
-    // Having both at once on the same hotkey will break the switching,
-    // since it will switch twice upon pressing the hotkey (once by xkb, once by niri).
-    // Mod+Space       { switch-layout "next"; }
-    // Mod+Shift+Space { switch-layout "prev"; }
 
     Print { spawn-sh "set -e; grim -t ppm -g \"$(slurp -o -d)\" - | satty --filename - --copy-command=wl-copy --output-filename=\"$(xdg-user-dir PICTURES)/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png\" --actions-on-enter=\"save-to-file\" --actions-on-right-click=\"save-to-clipboard\" "; }
     Alt+Print { screenshot-window; }
@@ -474,31 +359,14 @@ binds {
     Mod+Ctrl+S { set-dynamic-cast-monitor; }
     Mod+Shift+S { clear-dynamic-cast-target; }
 
-    // Present(Mirror) focused output to a new window, depends - wl-mirror, jq
     Mod+P repeat=false { spawn-sh "wl-mirror $(niri msg --json focused-output | jq -r .name)"; }
 
-    // Applications such as remote-desktop clients and software KVM switches may
-    // request that niri stops processing the keyboard shortcuts defined here
-    // so they may, for example, forward the key presses as-is to a remote machine.
-    // It's a good idea to bind an escape hatch to toggle the inhibitor,
-    // so a buggy application can't hold your session hostage.
-    //
-    // The allow-inhibiting=false property can be applied to other binds as well,
-    // which ensures niri always processes them, even when an inhibitor is active.
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
-    // The quit action will show a confirmation dialog to avoid accidental exits.
-    // Mod+Shift+E { quit; }
     Ctrl+Alt+Delete { quit; }
 
-    // Powers off the monitors. To turn them back on, do any input like
-    // moving the mouse or pressing any other key.
-    // Mod+Shift+P { power-off-monitors; }
-
-    // Pop out window into a new floating window.
     Mod+D { spawn-sh "niri msg action move-window-to-floating; niri msg action set-window-height 25%; niri msg action set-window-width 25%; niri msg action move-floating-window -x 74% -y 2%"; }
 
-    // Audio profile switching for Hight Fidelity Playback and Hands free profile.
     Mod+F6 hotkey-overlay-title="Switch to Headset profile" { spawn-sh "bt_mic_profile headset";}
     Mod+F7 hotkey-overlay-title="Switch to A2DP profile" { spawn-sh "bt_mic_profile a2dp"; }
 }
