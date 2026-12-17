@@ -8,53 +8,51 @@ vim.g.loaded_perl_provider = 0
 vim.g.loaded_ruby_provider = 0
 vim.g.loaded_python3_provider = 0
 
-vim.opt.showmode = false
-vim.opt.number = true
-vim.opt.mouse = "a"
-vim.opt.undofile = true
-vim.opt.ignorecase = true
-vim.opt.smartcase = true
-vim.opt.signcolumn = "yes"
-vim.opt.updatetime = 250
-vim.opt.timeoutlen = 300
-vim.opt.splitright = true
-vim.opt.splitbelow = true
+vim.o.showmode = false
+vim.o.number = true
+vim.o.mouse = "a"
+vim.o.undofile = true
+vim.o.ignorecase = true
+vim.o.smartcase = true
+vim.o.signcolumn = "yes"
+vim.o.updatetime = 250
+vim.o.timeoutlen = 300
+vim.o.splitright = true
+vim.o.splitbelow = true
 
-vim.opt.tabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.softtabstop = 2
-vim.opt.expandtab = true
-vim.opt.smarttab = true
-vim.opt.shiftround = true
+vim.o.tabstop = 4
+vim.o.shiftwidth = 4
+vim.o.softtabstop = 2
+vim.o.expandtab = true
+vim.o.smarttab = true
+vim.o.shiftround = true
 
-vim.opt.list = true
-vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+vim.o.list = true
+vim.o.listchars = "tab:» ,trail:·,nbsp:␣"
 
-vim.opt.inccommand = "split"
-vim.opt.cursorline = true
-vim.opt.scrolloff = 10
+vim.o.inccommand = "split"
+vim.o.cursorline = true
+vim.o.scrolloff = 10
 -- Silence every bell except ones rung by terminal apps (Claude/agy waiting for input)
-vim.opt.belloff = "backspace,cursor,complete,copy,ctrlg,error,esc,ex,hangul,lang,mess,showmatch,operator,register,shell,spell,wildmode"
-vim.opt.confirm = true
+vim.o.belloff = "backspace,cursor,complete,copy,ctrlg,error,esc,ex,hangul,lang,mess,showmatch,operator,register,shell,spell,wildmode"
+vim.o.confirm = true
 
-vim.opt.linebreak = true
-vim.opt.showbreak = "↪ "
-vim.opt.laststatus = 3
-vim.opt.winbar = "%=%m %f"
+vim.o.linebreak = true
+vim.o.showbreak = "↪ "
+vim.o.laststatus = 3
+vim.o.winbar = "%=%m %f"
 vim.opt.sessionoptions:remove({ "terminal" })
 
-vim.opt.foldlevel = 99
-vim.opt.termguicolors = true
+vim.o.foldlevel = 99
+vim.o.termguicolors = true
+vim.o.winborder = "rounded"
 
 vim.schedule(function()
     vim.opt.clipboard = "unnamedplus"
 end)
 
 vim.diagnostic.config({
-    float = {
-        border = "rounded",
-        source = "if_many",
-    },
+    float = { source = "if_many" },
     severity_sort = true,
     jump = {
         on_jump = function(_, bufnr)
@@ -67,7 +65,7 @@ vim.diagnostic.config({
     },
 })
 
-vim.cmd("packadd nvim.undotree")
+vim.cmd.packadd("nvim.undotree")
 
 -- Experimental new UI
 require("vim._core.ui2").enable({

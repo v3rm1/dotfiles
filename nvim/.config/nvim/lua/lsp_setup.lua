@@ -88,14 +88,9 @@ M.servers = {
 function M.setup()
     for name, config in pairs(M.servers) do
         vim.lsp.config(name, config)
-        vim.lsp.enable(name)
     end
+    vim.lsp.enable(vim.tbl_keys(M.servers))
 
-    vim.diagnostic.config({
-        float = {
-            border = "rounded",
-        },
-    })
 
     vim.api.nvim_create_autocmd("LspAttach", {
         group = vim.api.nvim_create_augroup("my_nvim_lsp_attach", { clear = true }),
@@ -123,7 +118,7 @@ function M.setup()
                 map("<leader>ch", "<cmd>ClangdSwitchSourceHeader<cr>", "Switch Source/Header")
             end
             map("K", function()
-                vim.lsp.buf.hover({ border = "single" })
+                vim.lsp.buf.hover()
             end, "Hover")
             map("gF", vim.lsp.buf.format, "Format")
             map("]e", function()
