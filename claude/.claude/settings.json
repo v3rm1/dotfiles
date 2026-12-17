@@ -1,9 +1,6 @@
 {
   "skillListingMaxDescChars": 600,
   "skillListingBudgetFraction": 0.005,
-  "env": {
-    "CAVEMAN_DEFAULT_MODE": "ultra"
-  },
   "attribution": {
     "commit": "",
     "pr": ""
@@ -24,7 +21,7 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "sonnet",
   "hooks": {
     "SessionStart": [
       {
@@ -33,6 +30,15 @@
           {
             "type": "command",
             "command": "python3 $HOME/.claude/scripts/cleanup-unnamed-sessions.py 2>/dev/null || true"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
+            "timeout": 5
           }
         ]
       }
@@ -74,18 +80,6 @@
           }
         ]
       }
-    ],
-    "Stop": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 $HOME/.claude/scripts/caveman-stop-check.py",
-            "timeout": 10
-          }
-        ]
-      }
     ]
   },
   "worktree": {
@@ -100,7 +94,6 @@
     "pyright-lsp@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
     "code-simplifier@claude-plugins-official": true,
-    "caveman@caveman": true,
     "academic-research-skills@academic-research-skills": false,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "context-mode@context-mode": true
@@ -110,12 +103,6 @@
       "source": {
         "source": "github",
         "repo": "anthropics/claude-plugins-official"
-      }
-    },
-    "caveman": {
-      "source": {
-        "source": "github",
-        "repo": "JuliusBrussee/caveman"
       }
     },
     "academic-research-skills": {
@@ -131,7 +118,6 @@
       }
     }
   },
-  "outputStyle": "caveman",
   "spinnerTipsEnabled": false,
   "effortLevel": "medium",
   "modelSettings": {
